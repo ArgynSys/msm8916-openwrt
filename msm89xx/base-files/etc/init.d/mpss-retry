@@ -1,0 +1,45 @@
+#!/bin/sh /etc/rc.common
+# Fast retry loop for intermittent SCM/TZ auth failures at boot on MF601STC_V02:
+#   - 4080000.remoteproc (modem MPSS): "MPSS authentication failed: -19"
+#   - a204000.remoteproc (WCN3620 Wi-Fi): "failed to authenticate image and release reset (-22)"
+
+START=18
+USE_PROCD=1
+
+start_service() {
+	procd_open_instance
+	procd_set_param command /bin/sh -c "
+		retry_rproc() {
+			target=\"\$1\"
+			label=\"\$2\"
+			rproc=\"\"
+			j=0
+			while [ -z \"\$rproc\" ] && [ \$j -lt 30 ]; do
+				for r in /sys/class/remoteproc/remoteproc*; do
+					[ \"\$(cat \"\$r/name\" 2>/dev/null)\" = \"\$target\" ] && rproc=\"\$r\" && break
+				done
+				[ -n \"\$rproc\" ] || { sleep 1; j=\$((j + 1)); }
+			done
+			[ -n \"\$rproc\" ] || { logger -t mpss-retry \"\$label (\$target) not found\"; return 1; }
+			i=1
+			while [ \$i -le 30 ]; do
+				st=\$(cat \"\$rproc/state\" 2>/dev/null)
+				if [ \"\$st\" = \"running\" ]; then
+					logger -t mpss-retry \"\$label is running (check \$i)\"
+					return 0
+				fi
+				logger -t mpss-retry \"\$label attempt \$i/30: state=\$st, starting\"
+				echo start > \"\$rproc/state\" 2>/dev/null || true
+				i=\$((i + 1))
+			done
+			logger -t mpss-retry \"\$label FAILED after 30 attempts\"
+			return 1
+		}
+		retry_rproc 4080000.remoteproc modem
+		if retry_rproc a204000.remoteproc wcnss; then
+			sleep 2
+			wifi reload 2>/dev/null || true
+		fi
+	"
+	procd_close_instance
+}
