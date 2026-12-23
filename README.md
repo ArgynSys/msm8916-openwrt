@@ -13,6 +13,29 @@ Features a modern **Linux 6.12 mainline kernel**, **ModemManager 1.24**, **Qualc
 
 ---
 
+## 🛠️ ArgynSys Fork — `MF601STC_V02` (`M9S-LCD`) Custom Build
+
+This fork tracks [`akbar-npj/msm8916-openwrt#247`](https://github.com/akbar-npj/msm8916-openwrt/pull/247) (`feat/board-mf601stc-v02`) and adds pre-built kernel modules and hardware fixes for the **THWC `MF601STC_V02`** 4G LTE MiFi router.
+
+- **Latest Release:** [`mf601stc-v02-8d1961d0`](https://github.com/ArgynSys/msm8916-openwrt/releases/tag/mf601stc-v02-8d1961d0) (OpenWrt `25.12.6`, Linux `6.12.112`, verified on real hardware)
+- **Hardware Teardown & EDL (`05c6:9008`) Guide:** [`ArgynSys/MF601STC_V02-M9S-LCD`](https://github.com/ArgynSys/MF601STC_V02-M9S-LCD)
+- **Screenless Daily-Driver Config & `fastfetch`:** [`ArgynSys/MF601STC_V02-screenless-openwrt`](https://github.com/ArgynSys/MF601STC_V02-screenless-openwrt)
+
+### Added in this fork (on top of PR #247)
+- **Built-in kernel modules (`=y`, matching kernel vermagic):**
+  - `zapret` / `zapret2`: `kmod-nft-queue`, `kmod-nfnetlink-queue`
+  - `steer` / transparent proxy: `kmod-tun`, `kmod-nft-tproxy`, `kmod-inet-diag`
+  - **AmneziaWG (kernel-mode):** `kmod-amneziawg 3.1.20261113`, `amneziawg-tools`, `luci-proto-amneziawg` (from [`Slava-Shchipunov/awg-openwrt`](https://github.com/Slava-Shchipunov/awg-openwrt))
+  - WireGuard: `kmod-wireguard`, `wireguard-tools`, `luci-proto-wireguard`
+  - VoLTE / voice (`ufi-voice`, `ufi-voice-asterisk`, `luci-app-ufi-voice`) and `wcn36xx-mf601` kept intact
+- **`S18mpss-retry`** (`uci-defaults/96-mpss-retry-mf601stc-v02`, board-gated) — fast boot retry loop for intermittent SCM/TZ auth failures on `4080000.remoteproc` (modem `-19`) and `a204000.remoteproc` (`WCN3620` `-22`)
+- **Battery `815060AR` (`4.35 V` HV LiPo) fix** — `voltage-max-design-microvolt` and `constant-charge-voltage-max-microvolt` raised from `4200000` to `4350000` (fixes false `Over voltage`)
+- **`EDL_KEY_GPIO=34`** auto-detection for `*mf601stc-v02*` in `msm89xx/image/generate_firmware.sh`
+
+> **Warning:** Do not mix `sbl1`/`rpm`/`tz`/`hyp` bootloader sets between stock Android (2024) and `firmware.zip` (2018). For an existing OpenWrt install on `MF601STC_V02`, flash `*-squashfs-sysupgrade.bin`.
+
+---
+
 ## 🆕 Release Highlights
 
 Recent additions on top of the base port:
