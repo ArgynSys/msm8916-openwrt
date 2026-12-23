@@ -33,17 +33,17 @@ CONFIG_PACKAGE_kmod-bonding=m
 CONFIG_PACKAGE_kmod-btmtk=m
 CONFIG_PACKAGE_kmod-btusb=m
 CONFIG_PACKAGE_kmod-dm-raid=m
-CONFIG_PACKAGE_kmod-dummy=m
+CONFIG_PACKAGE_kmod-dummy=y
 CONFIG_PACKAGE_kmod-ebtables-ipv4=m
 CONFIG_PACKAGE_kmod-ebtables-ipv6=m
 CONFIG_PACKAGE_kmod-ebtables-watchers=m
 CONFIG_PACKAGE_kmod-fou6=m
 CONFIG_PACKAGE_kmod-fou=m
 CONFIG_PACKAGE_kmod-fs-btrfs=m
-CONFIG_PACKAGE_kmod-fs-exfat=m
+CONFIG_PACKAGE_kmod-fs-exfat=y
 CONFIG_PACKAGE_kmod-fs-f2fs=m
 CONFIG_PACKAGE_kmod-geneve=m
-CONFIG_PACKAGE_kmod-gre=m
+CONFIG_PACKAGE_kmod-gre=y
 CONFIG_PACKAGE_kmod-hci-uart=m
 CONFIG_PACKAGE_kmod-ikconfig=m
 CONFIG_PACKAGE_kmod-iosched-bfq=m
@@ -90,7 +90,7 @@ CONFIG_PACKAGE_kmod-nfnetlink-cthelper=m
 CONFIG_PACKAGE_kmod-nfnetlink-cttimeout=m
 CONFIG_PACKAGE_kmod-nft-compat=y
 CONFIG_PACKAGE_kmod-nft-connlimit=y
-CONFIG_PACKAGE_kmod-nft-dup-inet=m
+CONFIG_PACKAGE_kmod-nft-dup-inet=y
 CONFIG_PACKAGE_kmod-nft-socket=y
 CONFIG_PACKAGE_kmod-nft-tproxy=y
 CONFIG_PACKAGE_kmod-nls-cp775=m
@@ -110,7 +110,7 @@ CONFIG_PACKAGE_kmod-ptp=m
 CONFIG_PACKAGE_kmod-regulator-userspace-consumer=m
 CONFIG_PACKAGE_kmod-rpm-master-stats=m
 CONFIG_PACKAGE_kmod-sched-act-police=m
-CONFIG_PACKAGE_kmod-sched-cake=m
+CONFIG_PACKAGE_kmod-sched-cake=y
 CONFIG_PACKAGE_kmod-sched-ctinfo=m
 CONFIG_PACKAGE_kmod-sched-drr=m
 CONFIG_PACKAGE_kmod-sched-fq-pie=m
@@ -135,9 +135,9 @@ CONFIG_PACKAGE_kmod-team=m
 CONFIG_PACKAGE_kmod-tls=m
 CONFIG_PACKAGE_kmod-unix-diag=m
 CONFIG_PACKAGE_kmod-usb-printer=m
-CONFIG_PACKAGE_kmod-veth=m
+CONFIG_PACKAGE_kmod-veth=y
 CONFIG_PACKAGE_kmod-video-qcom-venus=m
-CONFIG_PACKAGE_kmod-vxlan=m
+CONFIG_PACKAGE_kmod-vxlan=y
 CONFIG_PCRE2_JIT_ENABLED=y
 CONFIG_TARGET_msm89xx=y
 CONFIG_TARGET_msm89xx_msm8916=y
@@ -167,8 +167,8 @@ CONFIG_PACKAGE_kmod-usb-net-rtl8150=m
 CONFIG_PACKAGE_kmod-usb-net-asix=m
 CONFIG_PACKAGE_kmod-usb-net-asix-ax88179=m
 CONFIG_PACKAGE_kmod-usb-net-aqc111=m
-CONFIG_PACKAGE_kmod-usb-net-cdc-ether=m
-CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=m
+CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
 CONFIG_PACKAGE_kmod-usb-net-cdc-eem=m
 CONFIG_PACKAGE_kmod-usb-net-cdc-subset=m
 CONFIG_PACKAGE_kmod-usb-net-dm9601-ether=m
@@ -178,7 +178,7 @@ CONFIG_PACKAGE_kmod-usb-net-mcs7830=m
 CONFIG_PACKAGE_kmod-usb-net-pegasus=m
 CONFIG_PACKAGE_kmod-usb-net-sr9700=m
 CONFIG_PACKAGE_kmod-usb-net-lan78xx=m
-CONFIG_PACKAGE_kmod-usb-net-rndis=m
+CONFIG_PACKAGE_kmod-usb-net-rndis=y
 
 # USB cellular modems (additional WWAN devices)
 CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=m
@@ -191,11 +191,11 @@ CONFIG_PACKAGE_kmod-usb-net-sierrawireless=m
 CONFIG_PACKAGE_kmod-usb-serial-option=m
 CONFIG_PACKAGE_kmod-usb-serial-wwan=m
 CONFIG_PACKAGE_kmod-usb-serial-qualcomm=m
-CONFIG_PACKAGE_kmod-usb-serial-ch341=m
+CONFIG_PACKAGE_kmod-usb-serial-ch341=y
 CONFIG_PACKAGE_kmod-usb-serial-ch348=m
-CONFIG_PACKAGE_kmod-usb-serial-cp210x=m
+CONFIG_PACKAGE_kmod-usb-serial-cp210x=y
 CONFIG_PACKAGE_kmod-usb-serial-pl2303=m
-CONFIG_PACKAGE_kmod-usb-serial-ftdi=m
+CONFIG_PACKAGE_kmod-usb-serial-ftdi=y
 CONFIG_PACKAGE_kmod-usb-serial-simple=m
 
 # USB Wi-Fi adapters
@@ -205,8 +205,8 @@ CONFIG_PACKAGE_kmod-mt7601u=m
 CONFIG_PACKAGE_kmod-ath9k-htc=m
 
 # USB storage + filesystems
-CONFIG_PACKAGE_kmod-usb-storage=m
-CONFIG_PACKAGE_kmod-usb-storage-uas=m
+CONFIG_PACKAGE_kmod-usb-storage=y
+CONFIG_PACKAGE_kmod-usb-storage-uas=y
 CONFIG_PACKAGE_kmod-usb-storage-extras=m
 CONFIG_PACKAGE_kmod-fs-ntfs3=m
 
@@ -224,7 +224,7 @@ CONFIG_PACKAGE_kmod-ipsec4=m
 CONFIG_PACKAGE_kmod-ipsec6=m
 CONFIG_PACKAGE_kmod-ipt-ipsec=m
 CONFIG_PACKAGE_kmod-xfrm-interface=m
-CONFIG_PACKAGE_kmod-nft-xfrm=m
+CONFIG_PACKAGE_kmod-nft-xfrm=y
 CONFIG_PACKAGE_kmod-pptp=m
 CONFIG_PACKAGE_kmod-pppol2tp=m
 CONFIG_PACKAGE_kmod-l2tp-ip=m
@@ -302,7 +302,7 @@ CONFIG_PACKAGE_kmod-btsdio=m
 # never installs it, so the images keep their size.
 
 # QoS / shaping -- sqm-scripts, qos-scripts, trafficshaper, ratelimit
-CONFIG_PACKAGE_kmod-ifb=m
+CONFIG_PACKAGE_kmod-ifb=y
 CONFIG_PACKAGE_kmod-sched=m
 CONFIG_PACKAGE_kmod-sched-connmark=m
 CONFIG_PACKAGE_kmod-sched-act-vlan=m
@@ -311,20 +311,20 @@ CONFIG_PACKAGE_kmod-sched-flower=m
 
 # Tunnels, routing, netfilter -- keepalived, 6in4/6rd/6to4, nlbwmon, ss,
 # sing-box, ipvsadm, openvswitch, libreswan
-CONFIG_PACKAGE_kmod-macvlan=m
-CONFIG_PACKAGE_kmod-sit=m
-CONFIG_PACKAGE_kmod-ipip=m
+CONFIG_PACKAGE_kmod-macvlan=y
+CONFIG_PACKAGE_kmod-sit=y
+CONFIG_PACKAGE_kmod-ipip=y
 CONFIG_PACKAGE_kmod-ip-vti=m
 CONFIG_PACKAGE_kmod-ip6-vti=m
 CONFIG_PACKAGE_kmod-sctp=m
-CONFIG_PACKAGE_kmod-netlink-diag=m
+CONFIG_PACKAGE_kmod-netlink-diag=y
 CONFIG_PACKAGE_kmod-inet-diag=y
 CONFIG_PACKAGE_kmod-nf-conntrack-netlink=y
 CONFIG_PACKAGE_kmod-nfnetlink-log=y
 CONFIG_PACKAGE_kmod-nft-bridge=y
 CONFIG_PACKAGE_kmod-nft-netdev=y
 CONFIG_PACKAGE_kmod-nft-queue=y
-CONFIG_PACKAGE_kmod-nf-ipvs=m
+CONFIG_PACKAGE_kmod-nf-ipvs=y
 CONFIG_PACKAGE_kmod-openvswitch=m
 
 # Storage -- mdadm, nbd, open-iscsi, device-mapper
@@ -443,3 +443,11 @@ CONFIG_PACKAGE_luci-proto-amneziawg=y
 # Extra deps for steer / forkozz / mixomo / zapret / zapret2
 CONFIG_PACKAGE_ip-tiny=n
 CONFIG_PACKAGE_ip-full=y
+
+# Full-featured kmods: SQM/cake, nft-fib, tunnels, virtual nets, USB serial/storage
+CONFIG_PACKAGE_kmod-nft-fib=y
+CONFIG_PACKAGE_kmod-sched-core=y
+CONFIG_PACKAGE_kmod-ip6-gre=y
+CONFIG_PACKAGE_kmod-tcp-bbr=y
+CONFIG_PACKAGE_kmod-fs-vfat=y
+CONFIG_PACKAGE_kmod-usb-serial=y
