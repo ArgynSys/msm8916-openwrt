@@ -252,7 +252,7 @@ class Server:
     def activate_bearer(self, addr, txn, apn, fam, conn, sub):
         path = self.bearers.get(apn)
         if path is None:
-            rc, out = mm('-m', 'any', '--create-bearer=apn=%s,ip-type=ipv4v6' % apn)
+            rc, out = mm('-m', 'any', '--create-bearer=apn=%s,ip-type=%s' % (apn, {0: 'ipv4', 1: 'ipv6'}.get(fam, 'ipv4v6')))
             log('create-bearer rc=%d %s' % (rc, out.strip()))
             path = next((w for w in out.split() if '/Bearer/' in w), None)
             if path is None:

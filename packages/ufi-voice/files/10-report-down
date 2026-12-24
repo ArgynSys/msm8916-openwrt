@@ -36,6 +36,7 @@ CFG=$(mm_get_modem_config "${MODEM_DEVICE}")
 BEARER_STATUS=$(mmcli --bearer="${BEARER_PATH}" --output-keyvalue 2>/dev/null)
 APN=$(modemmanager_get_field "${BEARER_STATUS}" "bearer.properties.apn")
 [ "${APN}" = "ims" ] && exit 0
+case "${INTERFACE}" in ""|"--") exit 0 ;; esac
 L3=$(ifstatus "${CFG}" | jsonfilter -e "@.l3_device")
 [ -n "${INTERFACE}" ] && [ "${INTERFACE}" != "--" ] && [ -n "${L3}" ] && \
 	[ "${INTERFACE}" != "${L3}" ] && exit 0
