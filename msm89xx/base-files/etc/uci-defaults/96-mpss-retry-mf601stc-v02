@@ -2,4 +2,6 @@
 # BOARDS: mf601stc-v02 - retry intermittent remoteproc SCM/TZ auth failures at boot.
 [ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "mf601stc-v02,generic" ] || exit 0
 [ -x /etc/init.d/mpss-retry ] && /etc/init.d/mpss-retry enable
+# Avoid Stage 3 SSR leaving 4080000.remoteproc offline on intermittent MPSS -19 auth failure
+uci -q set modem-watchdog.recovery.ssr_enabled='0' && uci -q commit modem-watchdog
 exit 0
