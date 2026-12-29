@@ -1,21 +1,24 @@
-# OpenWrt for Qualcomm Snapdragon 410 (MSM8916) 4G LTE USB Sticks & Modems
+# OpenWrt for THWC MF601STC_V02 (`ArgynSys` Fork)
 
 [![OpenWrt Version](https://img.shields.io/badge/OpenWrt-25.12.7-blue.svg)](https://openwrt.org/)
 [![Kernel](https://img.shields.io/badge/Linux_Kernel-6.12.122-green.svg)](https://kernel.org/)
 [![Architecture](https://img.shields.io/badge/Arch-aarch64-orange.svg)](https://en.wikipedia.org/wiki/AArch64)
 [![License](https://img.shields.io/badge/License-GPL--2.0-lightgrey.svg)](LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/akbar-npj/msm8916-openwrt?label=Release&color=2ea44f)](https://github.com/akbar-npj/msm8916-openwrt/releases/latest)
+[![Fork Release](https://img.shields.io/github/v/release/ArgynSys/msm8916-openwrt?label=Fork%20Release&color=2ea44f)](https://github.com/ArgynSys/msm8916-openwrt/releases)
 
-<p align="center">
-  <a href="https://github.com/akbar-npj/msm8916-openwrt/releases/latest">
-    <img src="Docs/assets/download-latest.webp" alt="Download latest OpenWrt release" height="64">
-  </a><br>
-  <sub>
-    <a href="https://github.com/akbar-npj/msm8916-openwrt/releases">All releases</a> ·
-    <a href="RELEASE_NOTES.md">Release notes</a> ·
-    <a href="https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/sha256sums">SHA-256 checksums</a>
-  </sub>
-</p>
+Custom **MF601STC_V02** (`M9S-LCD`) daily-driver fork of [**akbar-npj/msm8916-openwrt**](https://github.com/akbar-npj/msm8916-openwrt) (`upstream/main` @ `5588f5c`).
+
+### What's added in this fork
+- **Working call audio & SIP (`#284` / PR `#285`):** `#include "msm8916-ufi-voice.dtsi"` in `msm8916-generic-mf601stc-v02.dts`, `ufi-voice`, `ufi-voice-asterisk`, `luci-app-ufi-voice` in `DEVICE_PACKAGES`, and `kmod-sound-msm8916-voice=y` baked into `/rom`.
+- **Modem boot reliability:** `mpss-retry` fast retry loop for intermittent SCM/TZ auth errors (`-19` / `-22`) and `modem-watchdog.recovery.ssr_enabled='0'` to avoid the Stage 3 SSR `-19` offline trap.
+- **AmneziaWG, SQM & DPI-bypass kmods:** `kmod-amneziawg`, `amneziawg-tools`, `luci-proto-amneziawg`, `kmod-sched-cake`, `kmod-nft-{queue,socket,tproxy,fib*}`, `kmod-nfnetlink-queue` built in (`=y`).
+- **IMS helper fix:** replaces missing `usleep` in `packages/ufi-voice/files/ims-profile-setup`.
+
+**Links:** [Fork Releases](https://github.com/ArgynSys/msm8916-openwrt/releases) · [Actions / Builds](https://github.com/ArgynSys/msm8916-openwrt/actions) · [Upstream Repo](https://github.com/akbar-npj/msm8916-openwrt) · [Upstream Issue #284](https://github.com/akbar-npj/msm8916-openwrt/issues/284) · [Upstream PR #285](https://github.com/akbar-npj/msm8916-openwrt/pull/285) · [MF601STC_V02 Hardware Docs](https://github.com/ArgynSys/MF601STC_V02-M9S-LCD)
+
+---
+
+### Upstream Overview
 
 A production-ready, fully open-source OpenWrt port for Qualcomm Snapdragon 410 (MSM8916 / MSM8939) based 4G LTE USB modems, dongles, and pocket routers.
 
