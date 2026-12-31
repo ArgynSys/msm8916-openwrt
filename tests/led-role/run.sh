@@ -114,6 +114,25 @@ run_checks()
 		assert_eq "mifib wan -> green:wan" \
 			"$(led_role_lamp wan)" "$LEDS_SYSFS/green:wan"
 
+		# --- UFI103S v03 defaults: blue (GPIO 20) = Wi-Fi, green (21) = WAN, red (22) = fault ---
+		mk_lamps blue:wlan green:wan red:power
+		echo 'ufi103s-v03,generic' > "$BOARD_NAME_FILE"
+		reset_uci
+
+		assert_eq "ufi103s-v03 wifi -> blue:wlan" \
+			"$(led_role_lamp wifi)" "$LEDS_SYSFS/blue:wlan"
+		assert_eq "ufi103s-v03 wan -> green:wan" \
+			"$(led_role_lamp wan)" "$LEDS_SYSFS/green:wan"
+		assert_eq "ufi103s-v03 wan_fault -> red:power" \
+			"$(led_role_lamp wan_fault)" "$LEDS_SYSFS/red:power"
+		if led_role_lamp data >/dev/null 2>&1; then
+			echo "  FAIL ufi103s-v03 data should be empty"
+			FAIL=$((FAIL + 1))
+		else
+			echo "  ok   ufi103s-v03 data -> empty"
+		fi
+		mk_lamps green:wan green:wlan blue:wan blue:wlan red:power red:wlan
+
 		# --- override wins; unknown label falls back ---
 		echo 'hmuf02v5' > "$BOARD_NAME_FILE"
 		UCI_leds_wifi_lamp='green:wlan'
