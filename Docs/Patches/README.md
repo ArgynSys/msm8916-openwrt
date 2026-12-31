@@ -7,15 +7,15 @@ This project maintains changes in **five** categories. The first three are sourc
 
 | Set | Location | Count | Applied to |
 | :-- | :------- | :---- | :--------- |
-| **Kernel patches** | [`msm89xx/patches/`](../../msm89xx/patches/) | 88 | The Linux kernel source, via OpenWrt's `target/linux/msm89xx/patches/` |
+| **Kernel patches** | [`msm89xx/patches/`](../../msm89xx/patches/) | 89 | The Linux kernel source, via OpenWrt's `target/linux/msm89xx/patches/` |
 | **OpenWrt source patches** | [`openwrt-patches/`](../../openwrt-patches/) | 6 | The OpenWrt build tree itself (package recipes and build scripts) |
 | **OpenWrt package patches** | [`openwrt-overlay/`](../../openwrt-overlay/) | 32 | Individual OpenWrt packages and host tools (mac80211/wcn36xx, hostapd, libqmi, ModemManager, fstools, elfutils) |
 | **Custom packages** | [`packages/`](../../packages/) | 39 | Userspace apps and LuCI modules copied to `package/msm8916/`; canonical descriptions in [`Docs/Custom Packages/README.md`](../Custom%20Packages/README.md) |
 | **BSP / board support** | [`msm89xx/`](../../msm89xx/) | -- | Base-files, image, kernel config, modules, recovery shipped to the rootfs |
 
-> **Board support scope.** The board device trees and manifests cover 14
+> **Board support scope.** The board device trees and manifests cover 15
 > MSM8916 devices: **HMUF02-V5** (formerly HMU05), **UF02**, **UFI001B**,
-> **UFI003_MB_V02**, **MF800B**, **MF800B-LCD**, **HM-MIFIB-V12**,
+> **UFI003_MB_V02**, **UFI103S v03**, **MF800B**, **MF800B-LCD**, **HM-MIFIB-V12**,
 > **HM-MIFIB-V18 / MIFID**, **MF601STC_V02**, **JZ02**, **JZ0145**,
 > **JZ08C-V50**, **UF896** and the upstream **YiMing UZ801V3**.
 
@@ -23,11 +23,11 @@ This project maintains changes in **five** categories. The first three are sourc
 
 ## 1. Patches Overview
 
-### 1.1 Device Tree — board enablement (801–807, 852, 853, 867, 868, 872, 877, 882, 883, 889, 893)
+### 1.1 Device Tree — board enablement (801–807, 852, 853, 867, 868, 872, 877, 882, 883, 889, 893, 899)
 
 | Patch | Targets | Description |
 | :---- | :------ | :---------- |
-| [`801-arm64-dts-qcom-add-devices-makefile.patch`](../../msm89xx/patches/801-arm64-dts-qcom-add-devices-makefile.patch) | `arch/arm64/boot/dts/qcom/Makefile` | Registers all 14 project DTBs (all boards listed in the scope note above) in the kernel build. |
+| [`801-arm64-dts-qcom-add-devices-makefile.patch`](../../msm89xx/patches/801-arm64-dts-qcom-add-devices-makefile.patch) | `arch/arm64/boot/dts/qcom/Makefile` | Registers all 15 project DTBs (all boards listed in the scope note above) in the kernel build. |
 | [`802-arm64-dts-qcom-msm8916-label-reserved-memory.patch`](../../msm89xx/patches/802-arm64-dts-qcom-msm8916-label-reserved-memory.patch) | `msm8916.dtsi` | Adds the `reserved_memory:` label so board DTS files can append `ramoops` regions. |
 | [`803-arm64-dts-qcom-uz801-leds-and-button.patch`](../../msm89xx/patches/803-arm64-dts-qcom-uz801-leds-and-button.patch) | `msm8916-yiming-uz801v3.dts` | Gives the UZ801V3 LEDs standard `LED_FUNCTION_WLAN` / `LED_FUNCTION_WAN` roles; preserves the reset button's active-low/pull-up mapping (GPIO23 idles high). |
 | [`804-arm64-dts-qcom-add-msm8916-generic-uf02.patch`](../../msm89xx/patches/804-arm64-dts-qcom-add-msm8916-generic-uf02.patch) | `msm8916-generic-uf02.dts` | Full board DTS for the UF02 stick (buttons, LEDs). |
@@ -44,6 +44,7 @@ This project maintains changes in **five** categories. The first three are sourc
 | [`883-arm64-dts-qcom-add-msm8916-generic-mf800b-lcd.patch`](../../msm89xx/patches/883-arm64-dts-qcom-add-msm8916-generic-mf800b-lcd.patch) | `msm8916-generic-mf800b-lcd.dts` | Full board DTS for the MF800B-LCD: ST7735S SPI5 panel (o32 window), GPIO36 backlight, 3650 mAh battery/charger, LEDs, ramoops and A2 pin. |
 | [`889-arm64-dts-qcom-add-msm8916-generic-mf601stc-v02.patch`](../../msm89xx/patches/889-arm64-dts-qcom-add-msm8916-generic-mf601stc-v02.patch) | `msm8916-generic-mf601stc-v02.dts` | Full board DTS for the THWC MF601STC_V02 (second HM-MIFIB-V18 variant): ST7735S SPI3 panel, PMIC MPP4 backlight, 3000 mAh battery, keys/LEDs, voice and A2 pin. |
 | [`893-arm64-dts-qcom-add-ramoops-to-uf02-uz801.patch`](../../msm89xx/patches/893-arm64-dts-qcom-add-ramoops-to-uf02-uz801.patch) | `msm8916-generic-uf02.dts`, `msm8916-yiming-uz801v3.dts` | Adds the standard ramoops reserved-memory region to the UF02 and UZ801 DTBs so recovery can expose the previous boot log. |
+| [`899-arm64-dts-qcom-add-msm8916-generic-ufi103s-v03.patch`](../../msm89xx/patches/899-arm64-dts-qcom-add-msm8916-generic-ufi103s-v03.patch) | `msm8916-generic-ufi103s-v03.dts` | Full board DTS for the physical UFI103S v03 stick: GPIO 23 active-low reset key, LEDs (6/7/8), QDSP6 call audio/BT SCO via `msm8916-ufi-voice.dtsi`, ramoops and A2 pin. |
 
 ### 1.2 BAM-DMUX network driver (808–812, 814, 820, 821, 825, 828, 831–833, 848, 850, 874, 895)
 

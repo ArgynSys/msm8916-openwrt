@@ -6,7 +6,7 @@ the qcom Makefile.
 
 --- a/arch/arm64/boot/dts/qcom/Makefile
 +++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -50,7 +50,20 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsu
+@@ -50,7 +50,21 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsu
  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-gt58.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-j3ltetw.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-j5.dtb
@@ -23,6 +23,7 @@ the qcom Makefile.
 +dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-generic-jz08c-v50.dtb
 +dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-generic-mf800b-lcd.dtb
 +dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-generic-mf601stc-v02.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-generic-ufi103s-v03.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-j5x.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-rossa.dtb
  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-serranove.dtb

@@ -394,6 +394,34 @@ board_profile_load() {
             BP_RUNTIME_LCD_TILE4=''
             return 0
             ;;
+        'ufi103s-v03,generic')
+            BP_NAME='ufi103s-v03'
+            BP_DEVICE='generic-ufi103s-v03'
+            BP_VENDOR='Generic'
+            BP_MODEL='UFI103S v03'
+            BP_DTS='msm8916-generic-ufi103s-v03'
+            BP_COMPATIBLES='ufi103s-v03,generic'
+            BP_PACKAGES='msm89xx-scripts wpad-basic-wolfssl rmtfs uci-usb-gadget block-mount f2fs-tools tar msm-firmware-dumper reboot-edl qcom-carrier-autocfg 464xlat kmod-nat46 diag-efs diag-logtool msm89xx-firmware-upgrade luci-app-update-notify luci-app-led-setup kmod-nf-conntrack-netlink kmod-sound-msm8916-voice alsa-utils ufi-voice ufi-voice-asterisk luci-app-ufi-voice qmi-raw -ip-tiny ip-full'
+            BP_FEATURES='ap_ims qmi_raw voice'
+            BP_GPT_SECTORS='7569408'
+            BP_GPT_RECOVERY='0'
+            BP_HOSTNAME='ufi103s-v03'
+            BP_BOOT_KEY_KIND='edl'
+            BP_BOOT_KEY_GPIO='23'
+            BP_BOOT_KEY_ACTIVE_LOW='1'
+            BP_BOOT_FAILOVER='fastboot'
+            BP_KEEP_STOCK_SBL1_RPM='1'
+            BP_RUNTIME_LCD_COLOUR_ORDER=''
+            BP_RUNTIME_LCD_ICON_SET=''
+            BP_RUNTIME_LCD_TIMEOUT=''
+            BP_RUNTIME_LCD_LEVEL=''
+            BP_RUNTIME_LCD_LAYOUT=''
+            BP_RUNTIME_LCD_TILE1=''
+            BP_RUNTIME_LCD_TILE2=''
+            BP_RUNTIME_LCD_TILE3=''
+            BP_RUNTIME_LCD_TILE4=''
+            return 0
+            ;;
         'yiming,uz801-v3')
             BP_NAME='uz801'
             BP_DEVICE='yiming-uz801v3'

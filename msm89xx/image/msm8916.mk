@@ -101,9 +101,9 @@ define Device/msm8916
 endef
 
 # BEGIN generated device blocks (scripts/board-profiles.py)
-STICK_BOOT_DTS := msm8916-generic-hmuf02v5 msm8916-generic-jz0145 msm8916-generic-jz02 msm8916-generic-jz08c-v50 msm8916-generic-mf601stc-v02 msm8916-generic-mf800b msm8916-generic-mf800b-lcd msm8916-generic-mifib-v12 msm8916-generic-mifid msm8916-generic-uf02 msm8916-generic-uf896 msm8916-generic-ufi001b msm8916-generic-ufi003_mb_v02 msm8916-yiming-uz801v3
+STICK_BOOT_DTS := msm8916-generic-hmuf02v5 msm8916-generic-jz0145 msm8916-generic-jz02 msm8916-generic-jz08c-v50 msm8916-generic-mf601stc-v02 msm8916-generic-mf800b msm8916-generic-mf800b-lcd msm8916-generic-mifib-v12 msm8916-generic-mifid msm8916-generic-uf02 msm8916-generic-uf896 msm8916-generic-ufi001b msm8916-generic-ufi003_mb_v02 msm8916-generic-ufi103s-v03 msm8916-yiming-uz801v3
 
-STICK_SUPPORTED_DEVICES := hmuf02v5,250605v0s hmu05,250605v0s jz0145,v33 jz02,generic jz08c-v50,generic mf601stc-v02,generic mf800b,generic mf800b-lcd,generic mifib-v12,generic mifid,generic uf02,250605v0s uf896,v1.1 ufi001b,250605v0s ufi003,mb-v02 yiming,uz801-v3
+STICK_SUPPORTED_DEVICES := hmuf02v5,250605v0s hmu05,250605v0s jz0145,v33 jz02,generic jz08c-v50,generic mf601stc-v02,generic mf800b,generic mf800b-lcd,generic mifib-v12,generic mifid,generic uf02,250605v0s uf896,v1.1 ufi001b,250605v0s ufi003,mb-v02 ufi103s-v03,generic yiming,uz801-v3
 
 $(foreach dts,$(STICK_BOOT_DTS),$(eval $(call Device/Build/dtb,$(dts),$(DTS_DIR)/qcom,$(dts))))
 
@@ -355,6 +355,27 @@ define Device/generic-ufi003-mb-v02
 		kmod-sound-msm8916-voice alsa-utils ufi-voice ufi-voice-asterisk
 endef
 TARGET_DEVICES += generic-ufi003-mb-v02
+
+define Device/generic-ufi103s-v03
+	$(Device/msm8916)
+	# Physical UFI103S v03 4G modem stick (WCN3620, Samsung F5X5CB 4 GB eMMC,
+	# baseband UFI103_CT_V5_OVERSEA). Distinct from yiming-uz801v3: enables the
+	# QDSP6 call-audio/BT-SCO stack (msm8916-ufi-voice.dtsi), voice feature flag,
+	# working Bluetooth (HCI SMD), and ip-full in place of ip-tiny.
+	DEVICE_VENDOR := Generic
+	DEVICE_MODEL := UFI103S v03
+	DEVICE_DTS := msm8916-generic-ufi103s-v03
+	SUPPORTED_DEVICES := ufi103s-v03,generic
+	FILESYSTEMS := squashfs
+	GPT_TOT_SECTORS := 7569408
+	DEVICE_PACKAGES := msm89xx-scripts wpad-basic-wolfssl rmtfs uci-usb-gadget \
+		block-mount f2fs-tools tar msm-firmware-dumper reboot-edl \
+		qcom-carrier-autocfg 464xlat kmod-nat46 diag-efs diag-logtool \
+		msm89xx-firmware-upgrade luci-app-update-notify luci-app-led-setup \
+		kmod-nf-conntrack-netlink kmod-sound-msm8916-voice alsa-utils ufi-voice \
+		ufi-voice-asterisk luci-app-ufi-voice qmi-raw -ip-tiny ip-full
+endef
+TARGET_DEVICES += generic-ufi103s-v03
 
 define Device/yiming-uz801v3
 	$(Device/msm8916)

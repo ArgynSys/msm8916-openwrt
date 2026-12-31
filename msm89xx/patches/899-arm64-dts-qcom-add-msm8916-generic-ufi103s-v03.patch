@@ -1,0 +1,91 @@
+From: OpenWrt MSM8916 Maintainers
+Subject: [PATCH] arm64: dts: qcom: Add generic UFI103S v03 4G modem stick
+
+Add a standalone device tree for the physical UFI103S v03 4G modem stick
+(Qualcomm MSM8916, WCN3620 Wi-Fi/BT, Samsung F5X5CB 4 GB eMMC,
+baseband UFI103_CT_V5_OVERSEA).
+
+Hardware mapping verified from a live UFI103S v03 unit (previously booted
+with the nearest compatible yiming-uz801v3 software profile on 6.12.112):
+
+  - Reset button: GPIO 23, active-low, bias-pull-up (linux,code 0x198)
+  - LEDs (active-high): GPIO 6 (blue, wlan), GPIO 7 (red, power, default on),
+    GPIO 8 (green, wan)
+  - QDSP6 call audio + internal BT SCO: enabled via msm8916-ufi-voice.dtsi
+    (7 APR services, msm8916-voice card, pcmC0D0..2)
+  - A2 power-domain hold: qcom,a2-pin on &bam_dmux
+  - Persistent log: ramoops@8db00000 (1 MiB, ecc-size 16)
+
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/msm8916-generic-ufi103s-v03.dts
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * UFI103S v03 4G Modem Stick (MSM8916, WCN3620, 512 MB RAM, 4 GB eMMC).
++ *
++ * Standalone board description for the physical UFI103S v03 PCB, which is
++ * often run under the yiming-uz801v3 software profile because its LED and
++ * reset-button GPIOs match. Unlike stock uz801v3, this profile enables the
++ * QDSP6 call-audio/BT-SCO stack via msm8916-ufi-voice.dtsi (matching the
++ * working 6.12.112 live hardware configuration).
++ */
++
++/dts-v1/;
++
++#include "msm8916-ufi.dtsi"
++#include "msm8916-ufi-voice.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/leds/common.h>
++
++/ {
++	model = "UFI103S v03 4G Modem Stick";
++	compatible = "ufi103s-v03,generic", "qcom,msm8916";
++};
++
++&reserved_memory {
++	ramoops@8db00000 {
++		compatible = "ramoops";
++		reg = <0x0 0x8db00000 0x0 0x00100000>;
++		record-size = <0x00040000>;
++		console-size = <0x00040000>;
++		pmsg-size = <0x00040000>;
++		ecc-size = <16>;
++	};
++};
++
++&button_restart {
++	gpios = <&tlmm 23 GPIO_ACTIVE_LOW>;
++};
++
++&button_default {
++	pins = "gpio23";
++	bias-pull-up;
++};
++
++&led_b {
++	function = LED_FUNCTION_WLAN;
++	gpios = <&tlmm 6 GPIO_ACTIVE_HIGH>;
++};
++
++&led_r {
++	function = LED_FUNCTION_POWER;
++	gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
++};
++
++&led_g {
++	function = LED_FUNCTION_WAN;
++	gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;
++};
++
++&gpio_leds_default {
++	pins = "gpio6", "gpio7", "gpio8";
++};
++
++/*
++ * Keep the modem's A2 (BAM) power domain alive on UFI103S v03.
++ * Matches the live working configuration (power/control=on via &bam_dmux).
++ */
++&bam_dmux {
++	qcom,a2-pin;
++};

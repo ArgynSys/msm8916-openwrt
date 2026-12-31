@@ -80,6 +80,7 @@ On the current release, *System → Firmware Upgrade* or
 | `uf896` | UF896 v1.1 | [firmware.zip](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-uf896-firmware.zip) · [flash.sh](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-uf896-flash.sh) | [sysupgrade.bin](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-uf896-squashfs-sysupgrade.bin) |
 | `ufi001b` | Generic UFI001B | [firmware.zip](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-firmware.zip) · [flash.sh](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-flash.sh) | [sysupgrade.bin](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-sysupgrade.bin) |
 | `ufi003` | UFI003 MB V02 | [firmware.zip](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi003-mb-v02-firmware.zip) · [flash.sh](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi003-mb-v02-flash.sh) | [sysupgrade.bin](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi003-mb-v02-squashfs-sysupgrade.bin) |
+| `ufi103s-v03` | [UFI103S v03](Docs/Boards/UFI103S_V03.md) | [firmware.zip](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi103s-v03-firmware.zip) · [flash.sh](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi103s-v03-flash.sh) | [sysupgrade.bin](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-generic-ufi103s-v03-squashfs-sysupgrade.bin) |
 | `uz801` | YiMing UZ801 v3 | [firmware.zip](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-firmware.zip) · [flash.sh](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-flash.sh) | [sysupgrade.bin](https://github.com/akbar-npj/msm8916-openwrt/releases/latest/download/msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-sysupgrade.bin) |
 
 > **All boards:** `flash.sh --mode migrate` preserves the unit's own stock
@@ -151,6 +152,7 @@ Recent additions on top of the base port:
 | **`hmuf02v5`**   | `generic-hmuf02v5`   | HMUF02-V5 (was HMU05) (250605 V0S) | MSM8916 | 512 MB | 4 GB eMMC | Green / Blue / Red      |
 | **`ufi001b`** | `generic-ufi001b` | Generic UFI001B 4G Stick   | MSM8916 | 512 MB | 4 GB eMMC | Green / Blue / Red      |
 | **`ufi003`**  | `generic-ufi003-mb-v02` | UFI003 MB V02 (also sold as QRZL903-01) | MSM8916 | 512 MB | 4 GB eMMC | Green / Blue / Red      |
+| **`ufi103s-v03`** | `generic-ufi103s-v03` | UFI103S v03 | MSM8916 | 512 MB | 4 GB eMMC | Blue (WLAN) / Red (Power) / Green (WAN) |
 | **`uz801`**   | `yiming-uz801v3`  | YiMing UZ801 v3 Dongle     | MSM8916 | 512 MB | 4 GB eMMC | Green / Blue / Red      |
 | **`uf02`**    | `generic-uf02`    | Generic UF02 / UF2 Stick   | MSM8916 | 512 MB | 4 GB eMMC | Green / Blue / Red      |
 | **`mf800b`**  | `generic-mf800b`  | Generic MF800B 4G MiFi     | MSM8916 | 512 MB | 4 GB eMMC | Bi-colour WLAN/WAN      |
@@ -178,6 +180,7 @@ Recent additions on top of the base port:
 | `hmuf02v5`   |      ✅       |    ✅     |          ✅           |          ✅           |           ✅            |         ✅          |         ✅         |
 | `ufi001b` |      ✅       |    ✅     |          ✅           |          ✅           |           ✅            |         ✅           |         —          |
 | `ufi003`  |      ✅       |    ✅     |          ✅           |          ✅           |           ✅            |         ✅          |         —          |
+| `ufi103s-v03` |  ✅       |    ✅     |          ✅           |          ✅           |           ✅            |         ✅          |         —          |
 | `uz801`   |      ✅       |    ❌     |          ✅           |          ✅           |           ✅            |         ✅          |         —          |
 | `uf02`    |      ✅       |    ✅     |          ✅           |          ✅           |           ✅            |         ✅          |         —          |
 | `mf800b`  |      ✅       |    ✅     |          ✅           |          ✅           |           ✅            |         —           |         —          |
@@ -202,6 +205,7 @@ Recent additions on top of the base port:
 | `mifid`      |           ✅           |      —       |         ✅         |      ✅      |
 | `ufi001b` |           —            |      —       |         —          |      —       |
 | `ufi003`  |           —            |      —       |         —          |      —       |
+| `ufi103s-v03` |       —            |      —       |         —          |      —       |
 | `uz801`   |           —            |      —       |         —          |      —       |
 | `uf02`    |           —            |      —       |         —          |      —       |
 | `mf800b`  |           ✅           |      ✅      |         ✅         |      —       |

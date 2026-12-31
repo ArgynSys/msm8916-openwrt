@@ -19,6 +19,7 @@ history and owner notes that do not fit in the manifest.
 | `uf896` | UF896 v1.1 | [UF896.md](UF896.md) |
 | `ufi001b` | Generic UFI001B | [UFI001B.md](UFI001B.md) |
 | `ufi003` | UFI003 MB V02 | [UFI003_MB_V02/README.md](UFI003_MB_V02/README.md) |
+| `ufi103s-v03` | UFI103S v03 | [UFI103S_V03.md](UFI103S_V03.md) |
 | `uz801` | YiMing UZ801 v3 | [UZ801.md](UZ801.md) |
 
 See [BOARD_PROFILES.md](../BOARD_PROFILES.md) for the manifest schema and

@@ -275,7 +275,7 @@ t_bad_preferred_dropped() {
 # modemmanager proto keeps rejecting it on every connect.
 t_himi_board_drops_init_epsbearer() {
     local board
-    for board in 'yiming,uz801-v3' 'uz801' 'uf02,250605v0s'; do
+    for board in 'yiming,uz801-v3' 'uz801' 'uf02,250605v0s' 'ufi103s-v03,generic'; do
         setup
         printf '%s\n' "$board" > "$BOARD_NAME_FILE"
         seed_good

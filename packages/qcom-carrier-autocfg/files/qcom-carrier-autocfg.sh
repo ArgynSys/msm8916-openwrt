@@ -914,9 +914,11 @@ provision_network() {
 	# "couldn't find modem", interface NO_DEVICE).  The profile is written
 	# with qmicli by provision_modem_profile() instead.  UZ801 and UF02 share
 	# the same HiMI baseband family as HMUF02-V5 (see /lib/himi-ok.sh).
+	# UFI103S v03 (UFI103_CT_V5_OVERSEA) also uses qmicli provisioning and
+	# may be run under either ufi103s-v03 or uz801 software profiles (#245).
 	local target_eps="default"
 	case "$(cat "$BOARD_NAME_FILE" 2>/dev/null)" in
-		*hmu05*|*hmuf02v5*|*mifib-v12*|*uz801*|*uf02*) target_eps="none" ;;
+		*hmu05*|*hmuf02v5*|*mifib-v12*|*uz801*|*uf02*|*ufi103s*) target_eps="none" ;;
 	esac
 
 	cur_apn=$(uci -q get network.modem.apn || echo "")

@@ -88,18 +88,32 @@ cmp -s "$TMP/vmlinuz.gz" "$TMP/out-vmlinuz" \
     && ok "kernel is stored unchanged at /boot/vmlinuz" \
     || bad "kernel is stored unchanged at /boot/vmlinuz"
 
+total_dts=$(wc -l < "$TMP/dts-list")
 missing=0
 while IFS= read -r dts; do
     debugfs -R "stat /dtbs/qcom/$dts.dtb" "$TMP/boot.img" >/dev/null 2>&1 || missing=$((missing + 1))
 done < "$TMP/dts-list"
-[ "$missing" -eq 0 ] && ok "all 14 board DTBs are present under /dtbs/qcom" \
-    || bad "all 14 board DTBs are present under /dtbs/qcom (missing $missing)"
+[ "$missing" -eq 0 ] && ok "all $total_dts board DTBs are present under /dtbs/qcom" \
+    || bad "all $total_dts board DTBs are present under /dtbs/qcom (missing $missing)"
 
 debugfs -R "dump /dtbs/qcom/msm8916-generic-mf601stc-v02.dtb $TMP/own.dtb" "$TMP/boot.img" >/dev/null 2>&1
 debugfs -R "dump /dtbs/qcom/msm8916-yiming-uz801v3.dtb $TMP/legacy.dtb" "$TMP/boot.img" >/dev/null 2>&1
 cmp -s "$TMP/own.dtb" "$TMP/legacy.dtb" \
     && ok "legacy lk2nd DTB name aliases the board's own DTB" \
     || bad "legacy lk2nd DTB name aliases the board's own DTB"
+
+# UFI103S v03 must carry its own board-id and DTB while aliasing the legacy
+# uz801v3 DTB name so an existing r10 aboot loads the UFI103S v03 DTB.
+"$BOOTFS" --out "$TMP/ufi103s.img" --board generic-ufi103s-v03 \
+    --kernel "$TMP/vmlinuz.gz" --dtb-dir "$TMP/dtbs" "${DTS_ARGS[@]}" \
+    >"$TMP/ufi103s.log" 2>&1
+rc=$?
+ufi103s_id=$(debugfs -R 'cat /extlinux/board-id' "$TMP/ufi103s.img" 2>/dev/null | tr -d '\r\n')
+debugfs -R "dump /dtbs/qcom/msm8916-generic-ufi103s-v03.dtb $TMP/ufi103s-own.dtb" "$TMP/ufi103s.img" >/dev/null 2>&1
+debugfs -R "dump /dtbs/qcom/msm8916-yiming-uz801v3.dtb $TMP/ufi103s-legacy.dtb" "$TMP/ufi103s.img" >/dev/null 2>&1
+[ "$rc" -eq 0 ] && [ "$ufi103s_id" = "ufi103s-v03,generic" ] && cmp -s "$TMP/ufi103s-own.dtb" "$TMP/ufi103s-legacy.dtb" \
+    && ok "generate_bootfs builds generic-ufi103s-v03 with board-id and legacy uz801v3 DTB alias" \
+    || bad "generate_bootfs builds generic-ufi103s-v03 with board-id and legacy uz801v3 DTB alias (rc=$rc id='$ufi103s_id')"
 
 if "$BOOTFS" --out "$TMP/no-such.img" --board no-such-board \
     --kernel "$TMP/vmlinuz.gz" --dtb-dir "$TMP/dtbs" "${DTS_ARGS[@]}" \

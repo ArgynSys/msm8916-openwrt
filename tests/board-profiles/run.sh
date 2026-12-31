@@ -169,27 +169,40 @@ t_device_block_render() {
         || bad "device-mk renders extra GPT artifacts" "$uz"
 
     out="$(python3 "$GEN" --root "$ROOT" device-mk 2>/dev/null)"
-    local stick_count
+    local stick_count expected_stick_count
     stick_count="$(printf '%s\n' "$out" | grep '^STICK_BOOT_DTS :=' | wc -w)"
-    [ "$stick_count" -eq 16 ] &&
+    expected_stick_count="$(( $(find "$ROOT/msm89xx/boards" -maxdepth 1 -name '*.json' | wc -l) + 2 ))"
+    [ "$stick_count" -eq "$expected_stick_count" ] &&
     printf '%s\n' "$out" | grep -qF '$(foreach dts,$(STICK_BOOT_DTS),$(eval $(call Device/Build/dtb' \
         && ok "device-mk compiles every board DTB into each device" \
-        || bad "device-mk compiles every board DTB into each device" "words=$stick_count"
+        || bad "device-mk compiles every board DTB into each device" "words=$stick_count want=$expected_stick_count"
 
     printf '%s\n' "$out" | grep -q '^STICK_SUPPORTED_DEVICES := .*hmuf02v5,250605v0s' &&
-    printf '%s\n' "$out" | grep -q 'yiming,uz801-v3' \
+    printf '%s\n' "$out" | grep -q 'yiming,uz801-v3' &&
+    printf '%s\n' "$out" | grep -q 'ufi103s-v03,generic' \
         && ok "device-mk emits the shared rootfs supported-device metadata list" \
         || bad "device-mk emits the shared rootfs supported-device metadata list"
 }
 
 t_lk2nd_dts() {
     setup
-    local out count
+    local out count expected_boards
     out="$(python3 "$GEN" --root "$ROOT" lk2nd-dts 2>/dev/null)"
     count="$(printf '%s\n' "$out" | awk '/^\t[a-z0-9][a-z0-9-]* \{$/ { n++ } END { print n+0 }')"
-    [ "$count" -eq 14 ] \
+    expected_boards="$(find "$ROOT/msm89xx/boards" -maxdepth 1 -name '*.json' | wc -l)"
+    [ "$count" -eq "$expected_boards" ] \
         && ok "lk2nd-dts emits one control node per board" \
-        || bad "lk2nd-dts emits one control node per board" "nodes=$count"
+        || bad "lk2nd-dts emits one control node per board" "nodes=$count want=$expected_boards"
+
+    local ufi103s_dts
+    ufi103s_dts="$(printf '%s\n' "$out" | \
+        sed -n '/^\tufi103s-v03 {$/,/^\t};/p')"
+    printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,dtb-files = "msm8916-generic-ufi103s-v03";' &&
+    printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,boot-key = "edl";' &&
+    printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,boot-key-gpios = <&tlmm 23 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;' &&
+    printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,failover = "fastboot";' \
+        && ok "lk2nd-dts maps UFI103S v03 DTB, EDL key and fastboot failover" \
+        || bad "lk2nd-dts maps UFI103S v03 DTB, EDL key and fastboot failover" "$ufi103s_dts"
 
     local mf601_dts
     mf601_dts="$(printf '%s\n' "$out" | \
