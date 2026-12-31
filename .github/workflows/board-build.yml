@@ -138,6 +138,27 @@ jobs:
       - name: Build ${{ matrix.device }}
         run: ./build.sh build "${{ matrix.device }}"
 
+      - name: Compile optional kmods and AmneziaWG (exact ABI)
+        run: |
+          set -euo pipefail
+          docker compose -f devenv/docker-compose.yml exec -T builder bash -c "
+            set -euo pipefail
+            umask 022
+            cd /repo/openwrt
+            for p in kmod-amneziawg amneziawg-tools luci-proto-amneziawg \
+                     kmod-nft-queue kmod-nft-socket kmod-nft-tproxy kmod-nft-fib \
+                     kmod-nfnetlink-queue kmod-nf-conntrack-netlink \
+                     kmod-sched-cake kmod-sound-msm8916-voice; do
+              grep -q \"^CONFIG_PACKAGE_\$p=\" .config || echo \"CONFIG_PACKAGE_\$p=m\" >> .config
+            done
+            make defconfig
+            make package/msm8916/kmod-amneziawg/compile \
+                 package/msm8916/amneziawg-tools/compile \
+                 package/msm8916/luci-proto-amneziawg/compile \
+                 package/kernel/linux/compile \
+                 package/index V=s
+          "
+
       # Which commit the image came from: the pull request head, or the branch
       # on a dispatch.  Sliced here because expressions cannot take a substring.
       - name: Resolve artifact suffix
@@ -145,6 +166,20 @@ jobs:
         env:
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: echo "sha=${SHA:0:8}" >> "$GITHUB_OUTPUT"
+
+      - name: Bundle exact-ABI kmods and AmneziaWG packages
+        run: |
+          set -euo pipefail
+          STAGE=$(mktemp -d)
+          trap 'rm -rf "$STAGE"' EXIT
+          mkdir -p "$STAGE/target-packages" "$STAGE/msm8916-packages"
+          cp -a openwrt/bin/targets/msm89xx/msm8916/packages/. "$STAGE/target-packages/"
+          if [ -d openwrt/bin/packages/aarch64_generic/msm8916 ]; then
+            cp -a openwrt/bin/packages/aarch64_generic/msm8916/. "$STAGE/msm8916-packages/"
+          fi
+          tar -czf "openwrt/bin/targets/msm89xx/msm8916/kmods-${{ matrix.device }}-${{ steps.artifact.outputs.sha }}.tar.gz" \
+            -C "$STAGE" target-packages msm8916-packages
+          ls -lh "openwrt/bin/targets/msm89xx/msm8916/kmods-${{ matrix.device }}-${{ steps.artifact.outputs.sha }}.tar.gz"
 
       # Success only: a red build has nothing worth downloading, and uploading
       # partial output just fills the storage quota.
@@ -163,6 +198,7 @@ jobs:
             openwrt/bin/targets/msm89xx/msm8916/*-msm89xx-*.manifest
             openwrt/bin/targets/msm89xx/msm8916/*-msm89xx-*-flash.sh
             openwrt/bin/targets/msm89xx/msm8916/*-msm89xx-*-firmware.zip
+            openwrt/bin/targets/msm89xx/msm8916/kmods-${{ matrix.device }}-${{ steps.artifact.outputs.sha }}.tar.gz
 
       - name: Report
         if: always()
