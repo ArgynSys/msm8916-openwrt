@@ -199,7 +199,7 @@ t_lk2nd_dts() {
         sed -n '/^\tufi103s-v03 {$/,/^\t};/p')"
     printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,dtb-files = "msm8916-generic-ufi103s-v03";' &&
     printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,boot-key = "edl";' &&
-    printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,boot-key-gpios = <&tlmm 23 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;' &&
+    printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,boot-key-gpios = <&tlmm 37 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;' &&
     printf '%s\n' "$ufi103s_dts" | grep -q 'lk2nd,failover = "fastboot";' \
         && ok "lk2nd-dts maps UFI103S v03 DTB, EDL key and fastboot failover" \
         || bad "lk2nd-dts maps UFI103S v03 DTB, EDL key and fastboot failover" "$ufi103s_dts"

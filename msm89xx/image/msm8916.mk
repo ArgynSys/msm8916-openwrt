@@ -359,9 +359,11 @@ TARGET_DEVICES += generic-ufi003-mb-v02
 define Device/generic-ufi103s-v03
 	$(Device/msm8916)
 	# Physical UFI103S v03 4G modem stick (WCN3620, Samsung F5X5CB 4 GB eMMC,
-	# baseband UFI103_CT_V5_OVERSEA). Distinct from yiming-uz801v3: enables the
-	# QDSP6 call-audio/BT-SCO stack (msm8916-ufi-voice.dtsi), voice feature flag,
-	# working Bluetooth (HCI SMD), and ip-full in place of ip-tiny.
+	# baseband UFI103_CT_V5_OVERSEA). Verified live hardware differs from
+	# yiming-uz801v3: LEDs are GPIO 20 (blue, right, WLAN), 21 (green, left,
+	# WAN), 22 (red, left, Power/Fault), all active-high; Reset/EDL button is
+	# GPIO 37 active-high (pull-down); enables QDSP6 voice/BT-SCO, working
+	# Bluetooth (HCI SMD), and ip-full in place of ip-tiny.
 	DEVICE_VENDOR := Generic
 	DEVICE_MODEL := UFI103S v03
 	DEVICE_DTS := msm8916-generic-ufi103s-v03
