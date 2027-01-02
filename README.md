@@ -9,7 +9,7 @@
 Custom **MF601STC_V02** (`M9S-LCD`) daily-driver fork of [**akbar-npj/msm8916-openwrt**](https://github.com/akbar-npj/msm8916-openwrt) (`upstream/main` @ `5588f5c`).
 
 ### What's added in this fork
-- **Working call audio & SIP (`#284` / PR `#285`):** `#include "msm8916-ufi-voice.dtsi"` in `msm8916-generic-mf601stc-v02.dts`, `ufi-voice`, `ufi-voice-asterisk`, `luci-app-ufi-voice` in `DEVICE_PACKAGES`, and `kmod-sound-msm8916-voice=y` baked into `/rom`.
+- **Working call audio & SIP (`#284` / PR `#285`, merged upstream):** `#include "msm8916-ufi-voice.dtsi"` in `msm8916-generic-mf601stc-v02.dts`, `ufi-voice`, `ufi-voice-asterisk`, `luci-app-ufi-voice` in `DEVICE_PACKAGES`, and `kmod-sound-msm8916-voice=y` baked into `/rom`.
 - **Modem boot reliability:** `mpss-retry` fast retry loop for intermittent SCM/TZ auth errors (`-19` / `-22`) and `modem-watchdog.recovery.ssr_enabled='0'` to avoid the Stage 3 SSR `-19` offline trap.
 - **AmneziaWG, SQM & DPI-bypass kmods:** `kmod-amneziawg`, `amneziawg-tools`, `luci-proto-amneziawg`, `kmod-sched-cake`, `kmod-nft-{queue,socket,tproxy,fib*}`, `kmod-nfnetlink-queue` built in (`=y`).
 - **IMS helper fix:** replaces missing `usleep` in `packages/ufi-voice/files/ims-profile-setup`.
